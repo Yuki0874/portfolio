@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edmund Glanida – Junior Software Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: 0;
+      text-decoration: none;
+      color: white;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #3FA2F6;
+      --bg: rgb(6, 7, 12);
+      --text-muted: lightgray;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 10%;
+      position: sticky;
+      top: 0;
+      background: rgba(6,7,12,0.88);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(63,162,246,0.12);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    nav { display: flex; align-items: center; gap: 40px; }
+
+    .nav-item {
+      font-size: 1rem;
+      font-weight: 500;
+      transition: color 0.2s, transform 0.15s;
+    }
+
+    .nav-item:hover, .nav-item.active { color: var(--accent); }
+    .nav-item:active { transform: scale(1.08); }
+
+    /* Hamburger (mobile) */
+    .hamburger { display: none; font-size: 1.6rem; cursor: pointer; color: var(--accent); }
+
+  
+    #hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding: 0 10%;
+      background-image: url(background-img.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      animation: backgroundZoom 3s ease-in forwards;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      padding: 22px 0;
+      animation: fadeIn 1.2s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.2s;
+    }
+
+    h3 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding-bottom: 36px;
+      animation: fadeIn 1.4s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.4s;
+    }
+
+    .hero-left p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-bottom: 40px;
+      animation: fadeIn 1.6s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.6s;
+    }
+
+    .cta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      animation: fadeIn 1.8s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.8s;
+    }
+
+    .cta button {
+      font-family: 'Inter', sans-serif;
+      color: black;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 0;
+      width: 180px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      cursor: pointer;
+      transition: background-color 0.15s, border 0.15s, color 0.2s, padding 0.15s;
+    }
+
+    .cta .cta-1:hover {
+      background-color: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      padding: 12px 0;
+    }
+
+    .cta .cta-2 {
+      background-color: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      padding: 12px 0;
+    }
+
+    .cta .cta-2:hover {
+      background-color: var(--accent);
+      color: black;
+      padding: 14px 0;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 50px;
+      animation: fadeIn 2s ease-out forwards;
+      opacity: 0;
+      animation-delay: 1s;
+    }
+
+    .social-icon a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 1rem;
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    .social-icon a:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 12px var(--accent);
+      background-color: rgba(63,162,246,0.12);
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 80px;
+      z-index: 1;
+    }
+
+    .hero-profile-wrap {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      animation: fadeIn 1.4s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.5s;
+    }
+
+    .hero-profile-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), transparent 60%, var(--accent));
+      animation: spin 6s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-profile-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
+    }
+
+    .hero-profile-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    section { padding: 90px 10%; }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-line {
+      width: 70px;
+      height: 4px;
+      background: var(--accent);
+      margin: 0 auto 60px;
+      border-radius: 2px;
+    }
+
+
+    #service { background: rgba(255,255,255,0.02); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(63,162,246,0.18);
+      border-radius: 14px;
+      padding: 36px 28px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(63,162,246,0.15);
+      border-color: var(--accent);
+    }
+
+    .card i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-bottom: 0;
+      animation: none;
+      opacity: 1;
+    }
+
+  
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(63,162,246,0.15);
+      border-radius: 14px;
+      padding: 34px 28px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(63,162,246,0.15);
+      border-color: var(--accent);
+    }
+
+    .project-card .project-tag {
+      display: inline-block;
+      background: rgba(63,162,246,0.15);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .project-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card .project-date {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      opacity: 0.8;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-bottom: 0;
+      animation: none;
+      opacity: 1;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tech-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+  
+    #about { background: rgba(255,255,255,0.02); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      padding-bottom: 0;
+      animation: none;
+      opacity: 1;
+      margin-bottom: 14px;
+    }
+
+    .about-details {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .detail-row span:first-child {
+      color: var(--accent);
+      font-weight: 600;
+      min-width: 90px;
+    }
+
+    .detail-row span:last-child { color: var(--text-muted); }
+
+    .skills-section h3 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      color: white;
+      padding-bottom: 0;
+      animation: none;
+      opacity: 1;
+    }
+
+    .skills-group { margin-bottom: 28px; }
+
+    .skills-group h5 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: rgba(63,162,246,0.1);
+      border: 1px solid rgba(63,162,246,0.3);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(63,162,246,0.25);
+      border-color: var(--accent);
+    }
+
+   
+    #contacts { text-align: center; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 800px;
+      margin: 0 auto 50px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(63,162,246,0.18);
+      border-radius: 14px;
+      padding: 30px 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(63,162,246,0.15);
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .contact-item h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 0.95rem;
+      color: white;
+      padding-bottom: 0;
+      animation: none;
+      opacity: 1;
+      transition: color 0.15s;
+    }
+
+    .contact-item a:hover { color: var(--accent); }
+
+    .cta-contact {
+      font-family: 'Inter', sans-serif;
+      background: var(--accent);
+      color: black;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 48px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .cta-contact:hover {
+      background: #5db3f8;
+      transform: scale(1.04);
+    }
+
+  
+    footer {
+      text-align: center;
+      padding: 30px 10%;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    footer span { color: var(--accent); }
+
+
+    @keyframes fadeIn {
+      from { transform: translateY(40px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    @keyframes fadeInTop {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    @keyframes backgroundZoom {
+      from { background-size: 80%; }
+      to   { background-size: 100%; }
+    }
+
+    .nav-item, .logo {
+      animation: fadeInTop 1s ease-in forwards;
+      opacity: 0;
+    }
+
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+   
+    @media (max-width: 900px) {
+      h1 { font-size: 2.6rem; }
+      h3 { font-size: 1.6rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+    }
+
+    @media (max-width: 650px) {
+      nav { display: none; }
+      .hamburger { display: block; }
+      nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0; right: 0;
+        background: rgba(6,7,12,0.97);
+        padding: 20px 10%;
+        gap: 20px;
+        border-bottom: 1px solid rgba(63,162,246,0.15);
+      }
+      h1 { font-size: 2.2rem; }
+      .cta button { width: 140px; }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <header id="header">
+    <div class="left-section">
+      <a class="logo" href="#hero">Edmund.</a>
+    </div>
+
+    <nav id="main-nav">
+      <a class="nav-item active" href="#hero">Home</a>
+      <a class="nav-item" href="#service">Services</a>
+      <a class="nav-item" href="#projects">Projects</a>
+      <a class="nav-item" href="#about">About</a>
+      <a class="nav-item" href="#contacts">Contact</a>
+    </nav>
+
+    <span class="hamburger" id="hamburger"><i class="fas fa-bars"></i></span>
+  </header>
+
+
+  <section id="hero">
+    <div class="hero-left">
+      <div class="content">
+        <h1>Hi, I'm Edmund Glanida</h1>
+        <h3>Junior Software Developer</h3>
+        <p>
+          Motivated graduating BSIT student with hands-on front-end development skills in HTML and CSS.
+          Passionate about building clean, reliable web solutions and eager to grow within modern enterprise
+          environments. Let's build something great together!
+        </p>
+
+        <div class="cta">
+          <button class="cta-1" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+          <button class="cta-2" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+        </div>
+
+        <div class="social-icon">
+          <a href="https://www.linkedin.com/in/glanida-edmund-c-49667b408/" target="_blank" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:edmundglanida@gmail.com" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://github.com/Yuki0874" target="_blank" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.facebook.com/edmund.glanida.11" target="_blank" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-profile-wrap">
+        <img class="hero-profile-img" src="profile.png" alt="Edmund Glanida">
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="service">
+    <h2 class="section-title reveal">What I Offer</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <i class="fa-solid fa-code"></i>
+        <h4>Front-End Development</h4>
+        <p>Building responsive, accessible web interfaces using HTML5, CSS3 (Flexbox & Grid), and JavaScript — with mobile-first design principles.</p>
+      </div>
+      <div class="card reveal">
+        <i class="fa-solid fa-database"></i>
+        <h4>Database Design</h4>
+        <p>Designing relational MySQL schemas with full CRUD SQL queries, ER documentation, and best-practice normalization for student and enterprise data.</p>
+      </div>
+      <div class="card reveal">
+        <i class="fa-brands fa-github"></i>
+        <h4>Version Control & Deployment</h4>
+        <p>Using Git & GitHub for collaborative workflows, code reviews, and deploying static sites via GitHub Pages.</p>
+      </div>
+      <div class="card reveal">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h4>Learning Cloud & AI</h4>
+        <p>Actively developing skills in Python, JavaScript, and basic cloud concepts through IBM SkillsBuild and self-directed study to support enterprise-grade projects.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="projects">
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <span class="project-tag">Individual · Front-End</span>
+        <h4>Student Portfolio Website</h4>
+        <p class="project-date">January – March 2025</p>
+        <p>
+          Built a fully responsive personal portfolio site using HTML5 and CSS3 with mobile-first design principles,
+          CSS Flexbox/Grid layouts, and clean visual hierarchy. Deployed via GitHub Pages, demonstrating version control
+          and static hosting fundamentals.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">HTML5</span>
+          <span class="tech-pill">CSS3</span>
+          <span class="tech-pill">GitHub Pages</span>
+          <span class="tech-pill">Flexbox/Grid</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-tag">Group · Front-End Lead</span>
+        <h4>Event Management Web Page</h4>
+        <p class="project-date">August – November 2024</p>
+        <p>
+          Led UI layout and styling for a multi-page university event bulletin board. Translated wireframes into
+          accessible, semantic HTML, conducted peer code reviews, and maintained project deadlines through
+          collaborative task management with a 3-member team.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">HTML5</span>
+          <span class="tech-pill">CSS3</span>
+          <span class="tech-pill">Semantic HTML</span>
+          <span class="tech-pill">Team Collaboration</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-tag">Pair · Database</span>
+        <h4>Student Records Database System</h4>
+        <p class="project-date">February – May 2024</p>
+        <p>
+          Designed a relational MySQL schema for student enrollment records with full CRUD SQL queries and comprehensive
+          ER documentation. Applied database normalization principles for a DBMS class pair project.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">MySQL</span>
+          <span class="tech-pill">SQL CRUD</span>
+          <span class="tech-pill">ER Diagrams</span>
+          <span class="tech-pill">Normalization</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="about">
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>Edmund Glanida</h2>
+        <p>
+          I'm a graduating BS Information Technology student at the University of Eastern Pangasinan (Class of 2026),
+          with a GWA of 2.0/3.0 and a strong foundation in front-end web development and database design.
+        </p>
+        <p>
+          I'm passionate about building clean, user-friendly digital experiences and I'm actively expanding my skills
+          in Python and JavaScript to align with industry demands. I aim to apply these skills in enterprise settings
+          like IBM Philippines — leveraging IBM SkillsBuild for continuous professional development.
+        </p>
+        <p>
+          When I'm not coding, I enjoy exploring new technologies, collaborating with teammates, and finding ways to
+          solve real-world problems through software.
+        </p>
+
+        <div class="about-details">
+          <div class="detail-row"><span>📍 Location</span><span>Pozorrubio, Pangasinan</span></div>
+          <div class="detail-row"><span>📞 Phone</span><span>+63 916 205 2220</span></div>
+          <div class="detail-row"><span>✉️ Email</span><span>edmundglanida@gmail.com</span></div>
+          <div class="detail-row"><span>🎓 School</span><span>University of Eastern Pangasinan</span></div>
+          <div class="detail-row"><span>📅 Grad.</span><span>Expected June 2026</span></div>
+        </div>
+      </div>
+
+      <div class="skills-section reveal">
+        <h3>Skills</h3>
+
+        <div class="skills-group">
+          <h5>Technical Skills</h5>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">MySQL / SQL</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Google Workspace</span>
+            <span class="skill-tag">JavaScript (Learning)</span>
+            <span class="skill-tag">Python (Learning)</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <h5>Soft Skills</h5>
+          <div class="skill-tags">
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Problem-Solving</span>
+            <span class="skill-tag">Teamwork</span>
+            <span class="skill-tag">Fast Learner</span>
+            <span class="skill-tag">Attention to Detail</span>
+            <span class="skill-tag">Time Management</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <h5>Education</h5>
+          <div class="card" style="border-color: rgba(63,162,246,0.3);">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h4 style="font-size:1rem;">BS Information Technology</h4>
+            <p style="margin-top:6px;">University of Eastern Pangasinan &nbsp;·&nbsp; 2022–2026<br>GWA: 2.0 / 3.0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contacts">
+    <h2 class="section-title reveal">Get In Touch</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <i class="fa-solid fa-envelope"></i>
+        <h4>Email</h4>
+        <a href="mailto:edmundglanida@gmail.com">edmundglanida@gmail.com</a>
+      </div>
+      <div class="contact-item reveal">
+        <i class="fa-solid fa-phone"></i>
+        <h4>Phone</h4>
+        <p>+63 916 205 2220</p>
+      </div>
+      <div class="contact-item reveal">
+        <i class="fa-solid fa-location-dot"></i>
+        <h4>Location</h4>
+        <p>Pozorrubio, Pangasinan</p>
+      </div>
+      <div class="contact-item reveal">
+        <i class="fa-brands fa-linkedin"></i>
+        <h4>LinkedIn</h4>
+        <a href="https://linkedin.com/in/edmundglanida" target="_blank">linkedin.com/in/edmundglanida</a>
+      </div>
+    </div>
+
+    <button class="cta-contact reveal" onclick="window.location.href='mailto:edmundglanida@gmail.com'">
+      Send Me an Email
+    </button>
+  </section>
+
+ 
+  <footer>
+    <p>© 2026 <span>Edmund Glanida</span>. All rights reserved. Built with ❤️ for IBM Philippines Application.</p>
+  </footer>
+
+  <script>
+   
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(n => n.classList.remove('active'));
+          const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => observer.observe(s));
+
+    
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+
+    const hamburger = document.getElementById('hamburger');
+    const mainNav   = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+    mainNav.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
